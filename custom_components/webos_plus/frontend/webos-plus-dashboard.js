@@ -118,6 +118,8 @@ function tvView(hass, config, player, entities) {
         ...tile(find("select", "sound_mode"), { name: "Sound mode", ...full, ...select }),
         ...tile(find("switch", "screen"), { name: "Screen", ...half }),
         ...tile(find("select", "input"), { name: "Input", ...half, ...select }),
+        // Tap opens the notify entity's own dialog: a message box and Send.
+        ...tile(find("notify", "on_screen_message"), { name: "Message on screen", ...full, hide_state: true }),
       ],
     },
   ];

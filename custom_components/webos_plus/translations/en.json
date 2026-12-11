@@ -131,6 +131,11 @@
         "name": "Free memory"
       }
     },
+    "notify": {
+      "on_screen_message": {
+        "name": "On-screen message"
+      }
+    },
     "sensor": {
       "power_state": {
         "name": "Power state",

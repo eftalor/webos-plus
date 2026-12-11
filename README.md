@@ -4,7 +4,7 @@ A Home Assistant custom integration for LG webOS TVs, built on the same
 [`aiowebostv`](https://github.com/home-assistant-libs/aiowebostv) library as the
 built-in **LG webOS TV** integration, with a few things the built-in one doesn't do.
 
-> Status: early (0.5.1). Tested on one LG 55UP7550 (webOS 6.0, 2021, rooted with webOS Homebrew for the optional root agent) with Home Assistant 2026.11.
+> Status: early (0.6.0). Tested on one LG 55UP7550 (webOS 6.0, 2021, rooted with webOS Homebrew for the optional root agent) with Home Assistant 2026.11.
 
 ## What's different
 
@@ -36,6 +36,8 @@ is enabled (see below).
 - `number`: backlight, brightness (contrast and color are disabled by default)
 - `switch`: screen (turn the panel off while sound keeps playing)
 - `sensor`: power state, current app
+- `notify`: on-screen message, a small popup in the corner of the screen that doesn't
+  interrupt what's playing (`notify.send_message`; a title, if given, is put in front)
 
 With the root agent: `sensor` free memory (attribute: top 5 processes), memory used,
 swap used, CPU, Netflix memory, network in/out (Mbit/s), app and data storage used
@@ -71,6 +73,23 @@ and Spotify are shown, if installed on the TV. Built-in logos exist for `amazon`
 The remote is the [LG WebOS Remote Control card](https://github.com/madmicio/LG-WebOS-Remote-Control)
 by madmicio, bundled unmodified (MIT license, see [Credits](#credits)). If you already
 installed that card through HACS, your copy is used instead.
+
+## On-screen messages
+
+Each TV gets a `notify` entity, "On-screen message". Open it (device page, or the
+"Message on screen" tile on the built-in dashboard) to type a message and send it, or
+use it in an automation:
+
+```yaml
+action: notify.send_message
+target:
+  entity_id: notify.my_tv_on_screen_message
+data:
+  message: The washing machine is done
+```
+
+The TV shows it for a few seconds as a small popup in the corner; playback doesn't pause.
+Works without the root agent. Sending while the TV is off is an error.
 
 ## Services
 

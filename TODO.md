@@ -1,6 +1,6 @@
 # TODO
 
-Status: **0.5.1** (2026-11-17): logo (brand images) and My Home Assistant install buttons; 0.5.0 (2026-11-13) added network + storage sensors for the TV Stats app and the Input select. Phases 1-3 and the built-in dashboard are done; see
+Status: **0.6.0** (2026-12-11): `notify` entity for on-screen messages (toasts); 0.5.1 (2026-11-17) logo and My Home Assistant install buttons; 0.5.0 (2026-11-13) added network + storage sensors for the TV Stats app and the Input select. Phases 1-3 and the built-in dashboard are done; see
 `CHANGELOG.md`.
 
 ## Next up
@@ -25,7 +25,6 @@ Status: **0.5.1** (2026-11-17): logo (brand images) and My Home Assistant instal
       Add a "forget host key" checkbox to the agent step.
 - [ ] Agent version check (now relevant: 0.5.0 needs agent v2 for network/storage): compare `agent version` with the integration's expected version
       and raise a repair issue when the TV runs an old agent.
-- [ ] Notifications (toasts) on the TV as a service (`system.notifications/createToast`).
 - [ ] More settings: eye comfort / sleep timer (write-only without root; readable through the
       agent), contrast/color already exist but are disabled by default.
 - [ ] Translations for HDR picture modes (`hdrStandard`, `dolbyHdrCinema`, ...) shown when

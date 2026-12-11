@@ -13,6 +13,7 @@ LOGGER = logging.getLogger(__package__)
 PLATFORMS = [
     Platform.BUTTON,
     Platform.MEDIA_PLAYER,
+    Platform.NOTIFY,
     Platform.NUMBER,
     Platform.SELECT,
     Platform.SENSOR,

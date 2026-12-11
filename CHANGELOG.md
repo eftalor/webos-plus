@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 - 2026-12-11
+
+- New `notify` entity **On-screen message**: `notify.send_message` shows a small popup
+  (webOS toast) in the corner of the screen without interrupting playback. A title, if
+  given, is put in front of the message. No root needed. Sending while the TV is off
+  raises an error.
+- Built-in dashboard: a "Message on screen" tile in Picture & sound; tap it to type and
+  send.
+
 ## 0.5.1 - 2026-11-17
 
 - Brand images (`brand/`): the webOS logo with a red "+", in light and dark variants, so
