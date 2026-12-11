@@ -20,6 +20,7 @@ Status: **0.6.0** (2026-12-11): `notify` entity for on-screen messages (toasts);
 
 ## Backlog
 
+- [ ] HA 2026.12 deprecation (warning at startup, still works): "sets `DeviceInfo['model']` / `['serial_number']`; set the attribute instead". Move model/serial to the entity attributes HA now expects (check the 2026.12 developer blog for the exact names) in `entity.py` `device_info()`.
 - [ ] Re-pin the TV's SSH host key from the UI (today: the agent step reuses
       `agent_host_key`; after a factory reset or re-root the user must clear it by hand).
       Add a "forget host key" checkbox to the agent step.
