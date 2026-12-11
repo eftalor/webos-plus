@@ -8,9 +8,9 @@ the live HA instance) is in `CLAUDE.local.md`, which is gitignored. Read it if i
 To pick up the work, read `TODO.md` ("Next up") and `CLAUDE.local.md`, then ask the user
 which item to do.
 
-Related: `../webos-plus-stats` is a webOS app (TV Stats, app id `com.github.eftalor.tvstats`)
+Related: webos-plus-stats is a webOS app (TV Stats, app id `com.github.eftalor.tvstats`)
 that shows the agent's sensors as live graphs on the TV. It is a separate repo, **local only
-by the user's choice** (see its `CLAUDE.local.md`).
+by the user's choice** (its location is in `CLAUDE.local.md`).
 
 ## Rules
 
