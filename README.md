@@ -131,6 +131,39 @@ and give the TV a fixed IP address.
 
 It can run next to the built-in integration (the TV accepts several paired apps).
 
+## Turn on doesn't work
+
+If everything works while the TV is on but it won't turn on from Home Assistant, check these
+in order:
+
+1. **The TV setting.** Wake-on-LAN is off by default. On webOS 23/24 (2023/2024 models) it is
+   **Settings → All Settings → General → Devices → External Devices → TV On With Mobile →
+   Turn on via Wi-Fi**; older models have it under General or Connection, sometimes called
+   "Mobile TV On". Despite the name it is also the setting for wired Ethernet. If your menu
+   has **Quick Start+**, turn it on too: it keeps the network awake in standby.
+2. **The MAC addresses.** Open the integration's **Configure**. *MAC addresses* is filled in
+   from what the TV reports while pairing; it must include the MAC of the connection the TV
+   actually uses (wired or Wi-Fi). Add a missing one, comma separated.
+3. **The network path.** The magic packet goes to `255.255.255.255` by default, which only
+   reaches devices on the **same VLAN/subnet** as Home Assistant. Routers (UniFi included)
+   don't pass broadcasts between VLANs, so with the TV on an IoT VLAN the packet never
+   arrives. Put both on the same VLAN, or set *Broadcast address* to the TV's IP: a unicast
+   packet crosses VLANs, but only while the router still knows the TV's MAC (minutes to
+   hours after the TV goes off). If Home Assistant runs in Docker, it needs
+   `network_mode: host`, or broadcasts don't leave the container.
+4. **Test without this integration.** Developer tools → Actions →
+   `wake_on_lan.send_magic_packet` with the TV's MAC (needs the `wake_on_lan` integration).
+   If that doesn't wake the TV either, the cause is the TV or the network. If it does, please
+   open an issue with a debug log:
+
+   ```yaml
+   logger:
+     logs:
+       custom_components.webos_plus: debug
+   ```
+
+   The line `sent Wake-on-LAN to [...] via ...` shows which MACs and address were used.
+
 ## Root agent (optional, rooted TVs only)
 
 On a TV rooted with [webOS Homebrew](https://www.webosbrew.org/) the integration can read
