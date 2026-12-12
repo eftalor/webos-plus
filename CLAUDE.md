@@ -41,6 +41,8 @@ custom_components/webos_plus/
   select.py          picture/sound mode, sound output, energy saving, Input (HDMI/AV, names
                      from the TV; shows the app in front as an extra option)
   number.py switch.py button.py sensor.py   settings, screen, Free memory, sensors
+  notify.py          On-screen message (notify entity): webOS toast via client.send_message;
+                     title is put in front of the message; refused while the TV is off
   config_flow.py     user -> pairing (60 s window) -> entry; reauth; options (WoL broadcast,
                      MACs, Root agent -> "agent" step shows the authorized_keys line, tests it)
   services.py services.yaml strings.json translations/en.json (keep the last two identical)
