@@ -4,5 +4,6 @@ __pycache__/
 .DS_Store
 
 # personal notes and helpers (never commit)
+CLAUDE.md
 CLAUDE.local.md
 .local/
