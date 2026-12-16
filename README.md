@@ -5,11 +5,30 @@
 [![Home Assistant 2026.11+](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-18BCF2?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
 [![License: MIT](https://img.shields.io/github/license/eftalor/webos-plus?style=flat-square)](LICENSE)
 
-A Home Assistant custom integration for LG webOS TVs, built on the same
-[`aiowebostv`](https://github.com/home-assistant-libs/aiowebostv) library as the
-built-in **LG webOS TV** integration, with a few things the built-in one doesn't do.
+**The LG webOS TV integration Home Assistant deserves.** Built on the same
+[`aiowebostv`](https://github.com/home-assistant-libs/aiowebostv) library as the built-in
+**LG webOS TV** integration, plus the things it doesn't do.
 
 <p align="center"><img src="docs/dashboard.png" alt="The built-in dashboard: TV tile with volume, remote control, picture and sound settings, and a message box" width="640"></p>
+
+## Highlights
+
+- 🔌 **Off, not unavailable.** The TV stays usable while it's off, so dashboards and
+  automations keep working.
+- ⚡ **Turns on by itself.** Wake-on-LAN is built in; the MAC addresses are picked up
+  while pairing.
+- 🎛️ **Ready-made dashboard.** Remote control, picture and sound settings, TV health.
+  Nothing else to install.
+- 🖼️ **Picture and sound settings** as entities, in sync with the physical remote.
+- 📱 **Browse apps and inputs** with their icons, tap to launch.
+- 💬 **Messages on the TV.** Type in a box or send from automations; playback keeps going.
+- 🩺 **Optional root agent** for rooted TVs: memory, CPU, network, storage and the real
+  picture mode.
+
+**Contents:** [Install](#install) · [Features](#features) ·
+[Compared with the built-in integration](#compared-with-the-built-in-integration) ·
+[Reference](#reference) · [Troubleshooting](#troubleshooting) · [Roadmap](#roadmap) ·
+[Credits](#credits)
 
 > Status: early (0.7.1), tested with Home Assistant 2026.11 and 2026.12.
 
@@ -20,31 +39,6 @@ built-in **LG webOS TV** integration, with a few things the built-in one doesn't
 
 Other LG webOS TVs should work the same way (the library is the one Home Assistant uses
 for every webOS model), but haven't been verified. Reports are welcome in the issues.
-
-## What's different
-
-| | Built-in `webostv` | LG webOS TV Plus |
-|---|---|---|
-| TV off | entity becomes *unavailable* | entity is **off**, everything stays usable |
-| Turn on | needs your own Wake-on-LAN automation | **built in** (MACs are picked up while pairing) |
-| Noticing the TV turned on | reconnect attempt every 10 s | cheap port check every 5 s, every 1 s after a turn-on request |
-| Picture/sound settings | — | backlight, brightness, contrast, color, energy saving, sound mode, picture mode |
-| Sound output | service call only | select entity |
-| More-info popup | play/pause, volume, source | adds **Browse** (apps and inputs with their icons, tap to launch) and **sound mode** |
-| Power state | on/off | sensor: on, screen off, standby, off |
-| Pairing | 10 s to accept on the TV | 60 s |
-| Messages on screen | — | type in a box, or `notify.send_message` from automations |
-| Dashboard | — | **built in**: remote, settings, TV health |
-
-<p align="center"><img src="docs/browse.png" alt="Browse media: the TV's apps with their icons" width="360"><br><sub>Browse media: the TV's apps and inputs, tap to launch</sub></p>
-
-Settings are changed without root (the TV runs a `luna://` call on behalf of an
-invisible notification) and are kept in sync by subscriptions, so changes made
-with the physical remote show up immediately.
-
-**Picture mode** can be set but not read back without root on webOS 6, so its
-state is the last value set from Home Assistant, unless the optional root agent
-is enabled (see below).
 
 ## Install
 
@@ -66,33 +60,21 @@ and give the TV a fixed IP address.
 
 It can run next to the built-in integration (the TV accepts several paired apps).
 
-## Entities
+## Features
 
-- `media_player`: power, volume, apps and inputs (with the names set on the TV), app icon,
-  media browser with app icons, sound mode
-- `select`: input (HDMI, AV, ... with the names set on the TV), picture mode, sound mode,
-  sound output, energy saving
-- `number`: backlight, brightness (contrast and color are disabled by default)
-- `switch`: screen (turn the panel off while sound keeps playing)
-- `sensor`: power state, current app
-- `notify`: on-screen message, a small popup in the corner of the screen that doesn't
-  interrupt what's playing (`notify.send_message`; a title, if given, is put in front)
-- `text`: message box; type a message and press Enter to show it on the TV
-
-With the root agent: `sensor` free memory (attribute: top 5 processes), memory used,
-swap used, CPU, Netflix memory, network in/out (Mbit/s), app and data storage used
-(attributes: total/used/free), last boot, load (disabled by default); `button` free
-memory; and the picture mode select shows the TV's real value.
-
-## Dashboard (built in)
+### Dashboard
 
 The integration ships a ready-made dashboard: a remote control, the TV's picture and sound
 settings, and (with the root agent) a TV health section with memory, CPU and a Free memory
 button. Nothing else to install.
 
 **Settings → Dashboards → Add dashboard → LG webOS TV Plus.** It finds every TV of this
-integration by itself (one tab per TV) and updates when entities are added. Optional
-settings, in the dashboard's raw configuration editor:
+integration by itself (one tab per TV) and updates when entities are added.
+
+<details>
+<summary>Options: one TV only, app buttons, color buttons</summary>
+
+In the dashboard's raw configuration editor:
 
 ```yaml
 strategy:
@@ -110,11 +92,33 @@ Without `sources`, up to four of Netflix, YouTube, Prime Video, Disney+, HBO Max
 and Spotify are shown, if installed on the TV. Built-in logos exist for `amazon`, `disney`,
 `dazn` and `nowtv`; anything else uses an `mdi:` icon.
 
+</details>
+
 The remote is the [LG WebOS Remote Control card](https://github.com/madmicio/LG-WebOS-Remote-Control)
 by madmicio, bundled unmodified (MIT license, see [Credits](#credits)). If you already
 installed that card through HACS, your copy is used instead.
 
-## On-screen messages
+### Browse apps and inputs
+
+The TV's more-info dialog gets **Browse media**: every app and input with its icon, tap to
+launch. Sound mode is in the same dialog.
+
+<p align="center"><img src="docs/browse.png" alt="Browse media: the TV's apps with their icons" width="360"><br><sub>Browse media: the TV's apps and inputs, tap to launch</sub></p>
+
+### Picture and sound settings
+
+Backlight, brightness, contrast, color, energy saving, picture mode, sound mode, sound
+output, input, and a Screen switch that turns the panel off while sound keeps playing.
+
+Settings are changed without root (the TV runs a `luna://` call on behalf of an
+invisible notification) and are kept in sync by subscriptions, so changes made
+with the physical remote show up immediately.
+
+**Picture mode** can be set but not read back without root on webOS 6, so its
+state is the last value set from Home Assistant, unless the optional root agent
+is enabled (see below).
+
+### Messages on the TV
 
 Each TV gets two entities for this:
 
@@ -146,12 +150,77 @@ Works without the root agent. Sending while the TV is off is an error. Extra spa
 line breaks are collapsed, and text longer than 250 characters is cut. The Message box
 clears itself once the message is shown (if sending fails, what you typed stays).
 
-## Services
+### Root agent (optional, rooted TVs only)
+
+On a TV rooted with [webOS Homebrew](https://www.webosbrew.org/) the integration can read
+what SSAP won't tell it. It runs `tv/agent.sh` over SSH as the *forced command* of a key that
+Home Assistant generates, so that key can only run the agent's fixed commands
+(`version`, `stats`, `free-memory`) and never gets a shell. `stats` is polled every 30 s
+while the TV is on and takes about a second on the TV. Network and storage need agent
+version 2 (copy the new `tv/agent.sh` again after updating from 0.4.x).
+
+**TV Stats app (coming soon):** webos-plus-stats is a separate
+webOS app that shows these sensors as live graphs on the TV itself. While it is on screen the
+integration polls the agent every 5 s instead of 30 s.
+
+<details>
+<summary>Set up the root agent</summary>
+
+1. Copy `tv/agent.sh` to `/var/lib/webos-plus/agent` on the TV and `chmod 755` it.
+2. In Home Assistant: the integration's **Configure** → tick **Root agent** → Submit.
+   The next step shows a line beginning with `command="/var/lib/webos-plus/agent",...`.
+3. Append that line to `/home/root/.ssh/authorized_keys` on the TV, then press Submit.
+   The TV's SSH host key is pinned on the first successful test.
+
+</details>
+
+**Free memory** closes apps left running in the background. It never closes the app on
+screen, Home, inputs, Live TV, AirPlay or the screensaver.
+
+## Compared with the built-in integration
+
+| | Built-in `webostv` | LG webOS TV Plus |
+|---|---|---|
+| TV off | entity becomes *unavailable* | entity is **off**, everything stays usable |
+| Turn on | needs your own Wake-on-LAN automation | **built in** (MACs are picked up while pairing) |
+| Noticing the TV turned on | reconnect attempt every 10 s | cheap port check every 5 s, every 1 s after a turn-on request |
+| Picture/sound settings | — | backlight, brightness, contrast, color, energy saving, sound mode, picture mode |
+| Sound output | service call only | select entity |
+| More-info popup | play/pause, volume, source | adds **Browse** (apps and inputs with their icons, tap to launch) and **sound mode** |
+| Power state | on/off | sensor: on, screen off, standby, off |
+| Pairing | 10 s to accept on the TV | 60 s |
+| Messages on screen | — | type in a box, or `notify.send_message` from automations |
+| Dashboard | — | **built in**: remote, settings, TV health |
+
+## Reference
+
+### Entities
+
+- `media_player`: power, volume, apps and inputs (with the names set on the TV), app icon,
+  media browser with app icons, sound mode
+- `select`: input (HDMI, AV, ... with the names set on the TV), picture mode, sound mode,
+  sound output, energy saving
+- `number`: backlight, brightness (contrast and color are disabled by default)
+- `switch`: screen (turn the panel off while sound keeps playing)
+- `sensor`: power state, current app
+- `notify`: on-screen message, a small popup in the corner of the screen that doesn't
+  interrupt what's playing (`notify.send_message`; a title, if given, is put in front)
+- `text`: message box; type a message and press Enter to show it on the TV
+
+With the root agent: `sensor` free memory (attribute: top 5 processes), memory used,
+swap used, CPU, Netflix memory, network in/out (Mbit/s), app and data storage used
+(attributes: total/used/free), last boot, load (disabled by default); `button` free
+memory; and the picture mode select shows the TV's real value.
+
+### Services
 
 Same names and fields as the built-in integration, so remote cards written for it work
 once their actions point at `webos_plus` instead of `webostv`:
 `webos_plus.button` (`button: LEFT`), `webos_plus.command` (`command`, optional `payload`),
 `webos_plus.select_sound_output` (`sound_output`).
+
+<details>
+<summary>Using the LG remote card on your own dashboard</summary>
 
 The built-in dashboard does this for you. To use the
 [LG WebOS Remote Control card](https://github.com/madmicio/LG-WebOS-Remote-Control) on a
@@ -167,7 +236,12 @@ keys:
     data: {entity_id: media_player.my_tv, command: media.controls/play}
 ```
 
-## Turn on doesn't work
+</details>
+
+## Troubleshooting
+
+<details>
+<summary><b>Turn on doesn't work</b></summary>
 
 If everything works while the TV is on but it won't turn on from Home Assistant, check these
 in order:
@@ -200,31 +274,13 @@ in order:
 
    The line `sent Wake-on-LAN to [...] via ...` shows which MACs and address were used.
 
-## Root agent (optional, rooted TVs only)
-
-On a TV rooted with [webOS Homebrew](https://www.webosbrew.org/) the integration can read
-what SSAP won't tell it. It runs `tv/agent.sh` over SSH as the *forced command* of a key that
-Home Assistant generates, so that key can only run the agent's fixed commands
-(`version`, `stats`, `free-memory`) and never gets a shell. `stats` is polled every 30 s
-while the TV is on and takes about a second on the TV. Network and storage need agent
-version 2 (copy the new `tv/agent.sh` again after updating from 0.4.x).
-
-**TV Stats app (coming soon):** webos-plus-stats is a separate
-webOS app that shows these sensors as live graphs on the TV itself. While it is on screen the
-integration polls the agent every 5 s instead of 30 s.
-
-1. Copy `tv/agent.sh` to `/var/lib/webos-plus/agent` on the TV and `chmod 755` it.
-2. In Home Assistant: the integration's **Configure** → tick **Root agent** → Submit.
-   The next step shows a line beginning with `command="/var/lib/webos-plus/agent",...`.
-3. Append that line to `/home/root/.ssh/authorized_keys` on the TV, then press Submit.
-   The TV's SSH host key is pinned on the first successful test.
-
-**Free memory** closes apps left running in the background. It never closes the app on
-screen, Home, inputs, Live TV, AirPlay or the screensaver.
+</details>
 
 ## Roadmap
 
-- More settings (eye comfort, sleep timer).
+- More picture settings (eye comfort, TruMotion, gamma, sleep timer, ...): in progress in
+  [PR #1](https://github.com/eftalor/webos-plus/pull/1). Many webOS versions don't report
+  these, so the work is in showing only what the TV can confirm.
 
 ## Credits
 
