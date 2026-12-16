@@ -1,5 +1,10 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="docs/dark_logo.png"><img alt="webOS+ logo" src="docs/logo.png" height="32"></picture> LG webOS TV Plus
 
+[![Release](https://img.shields.io/github/v/release/eftalor/webos-plus?style=flat-square)](https://github.com/eftalor/webos-plus/releases/latest)
+[![Marketplace / HACS: custom](https://img.shields.io/badge/Marketplace%20%2F%20HACS-custom-41BDF5?style=flat-square)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=eftalor&repository=webos-plus&category=integration)
+[![Home Assistant 2026.11+](https://img.shields.io/badge/Home%20Assistant-2026.11%2B-18BCF2?style=flat-square&logo=homeassistant&logoColor=white)](https://www.home-assistant.io/)
+[![License: MIT](https://img.shields.io/github/license/eftalor/webos-plus?style=flat-square)](LICENSE)
+
 A Home Assistant custom integration for LG webOS TVs, built on the same
 [`aiowebostv`](https://github.com/home-assistant-libs/aiowebostv) library as the
 built-in **LG webOS TV** integration, with a few things the built-in one doesn't do.
@@ -26,6 +31,26 @@ with the physical remote show up immediately.
 **Picture mode** can be set but not read back without root on webOS 6, so its
 state is the last value set from Home Assistant, unless the optional root agent
 is enabled (see below).
+
+## Install
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=eftalor&repository=webos-plus&category=integration)
+
+1. Click the button above, or in **Settings → Marketplace** (HACS before Home Assistant
+   2026.11) add the custom repository `eftalor/webos-plus` (type Integration). You can also
+   copy `custom_components/webos_plus` into your Home Assistant `config/custom_components/`
+   by hand.
+2. Download "LG webOS TV Plus" and restart Home Assistant.
+3. Settings → Devices & services → Add integration → **LG webOS TV Plus**, or click:
+
+   [![Open your Home Assistant instance and start setting up LG webOS TV Plus.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=webos_plus)
+
+4. Enter the TV's IP address, press Submit, and accept the prompt on the TV.
+
+On the TV, turn on **Turn on via Wi-Fi** (sometimes "Mobile TV On") so Wake-on-LAN works,
+and give the TV a fixed IP address.
+
+It can run next to the built-in integration (the TV accepts several paired apps).
 
 ## Entities
 
@@ -127,25 +152,6 @@ keys:
     service: webos_plus.command
     data: {entity_id: media_player.my_tv, command: media.controls/play}
 ```
-
-## Install
-
-[![Open your Home Assistant instance and open this repository inside HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=eftalor&repository=webos-plus&category=integration)
-
-1. Click the button above, or in Marketplace/HACS add the custom repository
-   `eftalor/webos-plus` (type Integration). You can also copy `custom_components/webos_plus`
-   into your Home Assistant `config/custom_components/` by hand.
-2. Download "LG webOS TV Plus" and restart Home Assistant.
-3. Settings → Devices & services → Add integration → **LG webOS TV Plus**, or click:
-
-   [![Open your Home Assistant instance and start setting up LG webOS TV Plus.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=webos_plus)
-
-4. Enter the TV's IP address, press Submit, and accept the prompt on the TV.
-
-On the TV, turn on **Turn on via Wi-Fi** (sometimes "Mobile TV On") so Wake-on-LAN works,
-and give the TV a fixed IP address.
-
-It can run next to the built-in integration (the TV accepts several paired apps).
 
 ## Turn on doesn't work
 
