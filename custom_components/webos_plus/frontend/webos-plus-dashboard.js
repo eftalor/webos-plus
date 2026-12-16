@@ -144,7 +144,7 @@ function tvView(hass, config, player, entities) {
         ...tile(free, { name: "Free memory", ...half }),
         ...tile(find("sensor", "cpu"), { name: "CPU", ...half }),
         ...tile(find("sensor", "swap_used"), { name: "Swap used", ...half }),
-        ...tile(button, { name: "Free memory", icon: "mdi:broom", hide_state: true, tap_action: press(button) }),
+        ...tile(button, { name: "Free up memory", icon: "mdi:broom", hide_state: true, tap_action: press(button) }),
         {
           type: "history-graph", title: "Free memory (24 h)", hours_to_show: 24,
           entities: [{ entity: free, name: "Free memory" }],

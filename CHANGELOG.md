@@ -1,10 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.7.2 - 2026-12-16
 
 - Built-in dashboard: TV health no longer has a Netflix tile (Free memory covers it; the
   Free memory sensor's top processes still name Netflix when it uses a lot). The Netflix
   memory sensor stays.
+- The Free memory button is now called **Free up memory**, so it isn't confused with the
+  Free memory sensor (only the name changes; the entity ID stays).
+- README: highlights, a contents line, a section per feature, and collapsible reference
+  and troubleshooting.
 
 ## 0.7.1 - 2026-12-16
 

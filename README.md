@@ -30,7 +30,7 @@
 [Reference](#reference) · [Troubleshooting](#troubleshooting) · [Roadmap](#roadmap) ·
 [Credits](#credits)
 
-> Status: early (0.7.1), tested with Home Assistant 2026.11 and 2026.12.
+> Status: early (0.7.2), tested with Home Assistant 2026.11 and 2026.12.
 
 | TV | webOS | Firmware |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ It can run next to the built-in integration (the TV accepts several paired apps)
 ### Dashboard
 
 The integration ships a ready-made dashboard: a remote control, the TV's picture and sound
-settings, and (with the root agent) a TV health section with memory, CPU and a Free memory
+settings, and (with the root agent) a TV health section with memory, CPU and a Free up memory
 button. Nothing else to install.
 
 **Settings → Dashboards → Add dashboard → LG webOS TV Plus.** It finds every TV of this
@@ -174,7 +174,7 @@ integration polls the agent every 5 s instead of 30 s.
 
 </details>
 
-**Free memory** closes apps left running in the background. It never closes the app on
+**Free up memory** closes apps left running in the background. It never closes the app on
 screen, Home, inputs, Live TV, AirPlay or the screensaver.
 
 ## Compared with the built-in integration
@@ -209,7 +209,7 @@ screen, Home, inputs, Live TV, AirPlay or the screensaver.
 
 With the root agent: `sensor` free memory (attribute: top 5 processes), memory used,
 swap used, CPU, Netflix memory, network in/out (Mbit/s), app and data storage used
-(attributes: total/used/free), last boot, load (disabled by default); `button` free
+(attributes: total/used/free), last boot, load (disabled by default); `button` free up
 memory; and the picture mode select shows the TV's real value.
 
 ### Services

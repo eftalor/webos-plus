@@ -1,6 +1,6 @@
 # TODO
 
-Status: **0.7.1** (2026-12-16): Screen tile toggle row, README screenshots; 0.7.0 (2026-12-16): `text` entity Message (type and send on-screen messages from the UI); 0.6.0 (2026-12-11): `notify` entity for on-screen messages (toasts); 0.5.1 (2026-11-17) logo and My Home Assistant install buttons; 0.5.0 (2026-11-13) added network + storage sensors for the TV Stats app and the Input select. Phases 1-3 and the built-in dashboard are done; see
+Status: **0.7.2** (2026-12-16): no Netflix tile, "Free up memory" button, README restructure; 0.7.1 (2026-12-16): Screen tile toggle row, README screenshots; 0.7.0 (2026-12-16): `text` entity Message (type and send on-screen messages from the UI); 0.6.0 (2026-12-11): `notify` entity for on-screen messages (toasts); 0.5.1 (2026-11-17) logo and My Home Assistant install buttons; 0.5.0 (2026-11-13) added network + storage sensors for the TV Stats app and the Input select. Phases 1-3 and the built-in dashboard are done; see
 `CHANGELOG.md`.
 
 ## Next up
