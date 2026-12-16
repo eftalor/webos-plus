@@ -41,8 +41,11 @@ custom_components/webos_plus/
   select.py          picture/sound mode, sound output, energy saving, Input (HDMI/AV, names
                      from the TV; shows the app in front as an extra option)
   number.py switch.py button.py sensor.py   settings, screen, Free memory, sensors
-  notify.py          On-screen message (notify entity): webOS toast via client.send_message;
-                     title is put in front of the message; refused while the TV is off
+  notify.py          On-screen message (notify entity, for automations): calls
+                     coordinator.async_show_toast; declares NotifyEntityFeature.TITLE
+  text.py            Message (text entity, for typing in the UI): setting the value sends a
+                     toast; the state shows the sent text for 1 s, then "" so the box clears
+                     (an unchanged state would not reset the frontend input)
   config_flow.py     user -> pairing (60 s window) -> entry; reauth; options (WoL broadcast,
                      MACs, Root agent -> "agent" step shows the authorized_keys line, tests it)
   services.py services.yaml strings.json translations/en.json (keep the last two identical)
@@ -84,6 +87,16 @@ hacs.json            HACS metadata (min HA 2026.11.0)
   `VERSION` in `agent.sh` is the agent protocol version (2 since 0.5.0: network + storage).
   Bump it when the output changes; the TV keeps running the old copy until someone copies the
   new file to `/var/lib/webos-plus/agent` (there is no version check yet, see TODO).
+- **On-screen messages**: `coordinator.async_show_toast` -> `toast_text()` (title in front,
+  whitespace collapsed, cut at `TOAST_MAX` = 250 with "…", empty is an error) ->
+  `client.send_message` (SSAP `system.notifications/createToast`). Refused while the TV is
+  off. HA's own more-info dialog for a `notify` entity has **no text box**, which is why
+  0.7.0 added the `text` entity; an Entities card row shows the box inline.
+- **Settings this TV won't report** (webOS 6, `getSystemSettings` returns 500): eyeComfortMode,
+  dynamicContrast, truMotionMode, gamma, hdrDynamicToneMapping, sharpness, colorTemperature,
+  time/sleepTimer, aspectRatio/arcPerApp. As root, `getSystemSettingDesc` lists the picture
+  ones with their values. Readable: contrast, color, localeInfo (menu language). An entity
+  for an unreadable setting can only show what HA last set (see PR #1 review).
 - **Not everything works through the alert trick**: `luna://com.webos.surfacemanager/showInputPicker`
   is refused ("Not allowed to call method specified in the uri"), which is why 0.5.0 replaced
   the Show inputs button with an Input select (`client.set_input`).
