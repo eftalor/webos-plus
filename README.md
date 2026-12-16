@@ -11,7 +11,7 @@ built-in **LG webOS TV** integration, with a few things the built-in one doesn't
 
 <p align="center"><img src="docs/dashboard.png" alt="The built-in dashboard: TV tile with volume, remote control, picture and sound settings, and a message box" width="640"></p>
 
-> Status: early (0.7.0). Tested on one LG 55UP7550 (webOS 6.0, 2021, rooted with webOS Homebrew for the optional root agent) with Home Assistant 2026.11 and 2026.12.
+> Status: early (0.7.1). Tested on one LG 55UP7550 (webOS 6.0, 2021, rooted with webOS Homebrew for the optional root agent) with Home Assistant 2026.11 and 2026.12.
 
 ## What's different
 

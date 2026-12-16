@@ -1,9 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.7.1 - 2026-12-16
 
 - Built-in dashboard: the Screen tile has an on/off switch row, so it is the same height as
   the Input tile next to it.
+- README: screenshots of the dashboard and the media browser, badges, and Install moved up
+  with the Marketplace button.
 
 ## 0.7.0 - 2026-12-16
 
