@@ -37,6 +37,12 @@ Status: **0.7.2** (2026-12-16): no Netflix tile, "Free up memory" button, README
 
 ## Backlog
 
+- [ ] **Message card** (idea, 2026-12-16, parked by the user): the Message text box shows
+      "(empty value)" when empty. HA hard-codes that placeholder (`ui.card.text.empty_value`
+      in every text row, tile and more-info; no option). Options: a small card of our own in
+      the dashboard JS (text box with a hint like "Type a message" + a Send button; ~60
+      lines; used on the built-in dashboard, usable elsewhere), or just a label hint
+      ("Message on TV (press Enter to send)").
 - [ ] HA 2026.12 deprecation (warning at startup, still works): "sets `DeviceInfo['model']` / `['serial_number']`; set the attribute instead". Move model/serial to the entity attributes HA now expects (check the 2026.12 developer blog for the exact names) in `entity.py` `device_info()`.
 - [ ] Re-pin the TV's SSH host key from the UI (today: the agent step reuses
       `agent_host_key`; after a factory reset or re-root the user must clear it by hand).
