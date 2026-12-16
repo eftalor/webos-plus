@@ -105,7 +105,7 @@ data:
 The TV shows it for a few seconds as a small popup in the corner; playback doesn't pause.
 Works without the root agent. Sending while the TV is off is an error. Extra spaces and
 line breaks are collapsed, and text longer than 250 characters is cut. The Message box
-keeps the last message sent.
+clears itself once the message is shown (if sending fails, what you typed stays).
 
 ## Services
 
