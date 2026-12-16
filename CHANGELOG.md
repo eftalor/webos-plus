@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Built-in dashboard: TV health no longer has a Netflix tile (Free memory covers it; the
+  Free memory sensor's top processes still name Netflix when it uses a lot). The Netflix
+  memory sensor stays.
+
 ## 0.7.1 - 2026-12-16
 
 - Built-in dashboard: the Screen tile has an on/off switch row, so it is the same height as
