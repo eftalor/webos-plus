@@ -1,9 +1,18 @@
 # TODO
 
-Status: **0.6.0** (2026-12-11): `notify` entity for on-screen messages (toasts); 0.5.1 (2026-11-17) logo and My Home Assistant install buttons; 0.5.0 (2026-11-13) added network + storage sensors for the TV Stats app and the Input select. Phases 1-3 and the built-in dashboard are done; see
+Status: **0.7.0** (2026-12-16): `text` entity Message (type and send on-screen messages from the UI); 0.6.0 (2026-12-11): `notify` entity for on-screen messages (toasts); 0.5.1 (2026-11-17) logo and My Home Assistant install buttons; 0.5.0 (2026-11-13) added network + storage sensors for the TV Stats app and the Input select. Phases 1-3 and the built-in dashboard are done; see
 `CHANGELOG.md`.
 
 ## Next up
+
+- [ ] **PR #1 (@int21asm, more picture controls + menu language, 2026-11-13).** Changes
+      requested on 2026-12-16: rebase on 0.7.0 without the message part; settings the TV
+      won't report must not show a made-up state. On the UP7550 (webOS 6) these
+      `getSystemSettings` reads all return 500: eyeComfortMode, dynamicContrast,
+      truMotionMode, gamma, hdrDynamicToneMapping, sharpness, colorTemperature, sleepTimer,
+      arcPerApp. contrast, color and localeInfo are readable. As root,
+      `getSystemSettingDesc` lists the picture ones (gamma has no mediumHavingLevel,
+      TruMotion "clear" is hidden), so the root agent could read their real values.
 
 - [ ] **Tester feedback (Reddit post, 2026-12-11).** A 2024 OLED C4 (webOS 24, wired,
       fixed IP, UniFi) works while on but won't turn on; "Turn on via Wi-Fi" is on. Asked:

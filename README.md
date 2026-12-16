@@ -4,7 +4,7 @@ A Home Assistant custom integration for LG webOS TVs, built on the same
 [`aiowebostv`](https://github.com/home-assistant-libs/aiowebostv) library as the
 built-in **LG webOS TV** integration, with a few things the built-in one doesn't do.
 
-> Status: early (0.6.0). Tested on one LG 55UP7550 (webOS 6.0, 2021, rooted with webOS Homebrew for the optional root agent) with Home Assistant 2026.11 and 2026.12.
+> Status: early (0.7.0). Tested on one LG 55UP7550 (webOS 6.0, 2021, rooted with webOS Homebrew for the optional root agent) with Home Assistant 2026.11 and 2026.12.
 
 ## What's different
 
@@ -38,6 +38,7 @@ is enabled (see below).
 - `sensor`: power state, current app
 - `notify`: on-screen message, a small popup in the corner of the screen that doesn't
   interrupt what's playing (`notify.send_message`; a title, if given, is put in front)
+- `text`: message box; type a message and press Enter to show it on the TV
 
 With the root agent: `sensor` free memory (attribute: top 5 processes), memory used,
 swap used, CPU, Netflix memory, network in/out (Mbit/s), app and data storage used
@@ -76,20 +77,35 @@ installed that card through HACS, your copy is used instead.
 
 ## On-screen messages
 
-Each TV gets a `notify` entity, "On-screen message". Open it (device page, or the
-"Message on screen" tile on the built-in dashboard) to type a message and send it, or
-use it in an automation:
+Each TV gets two entities for this:
+
+- **Message** (`text`): a text box. Type a message and press Enter; it shows on the TV.
+  It is on the device page and on the built-in dashboard ("Message on TV"). To put it on
+  your own dashboard, use an Entities card (the box is right in the card):
+
+  ```yaml
+  type: entities
+  entities:
+    - entity: text.my_tv_message
+      name: Message on TV
+  ```
+
+- **On-screen message** (`notify`): for automations and scripts. (Home Assistant's own
+  dialog for a notify entity has no text box, so use Message to type by hand.)
 
 ```yaml
 action: notify.send_message
 target:
   entity_id: notify.my_tv_on_screen_message
 data:
+  title: Laundry
   message: The washing machine is done
 ```
 
 The TV shows it for a few seconds as a small popup in the corner; playback doesn't pause.
-Works without the root agent. Sending while the TV is off is an error.
+Works without the root agent. Sending while the TV is off is an error. Extra spaces and
+line breaks are collapsed, and text longer than 250 characters is cut. The Message box
+keeps the last message sent.
 
 ## Services
 

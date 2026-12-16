@@ -2,7 +2,7 @@
 
 from typing import override
 
-from homeassistant.components.notify import NotifyEntity
+from homeassistant.components.notify import NotifyEntity, NotifyEntityFeature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -22,18 +22,12 @@ async def async_setup_entry(
     async_add_entities([WebOsPlusToast(entry)])
 
 
-def toast_text(message: str, title: str | None = None) -> str:
-    """One line of toast text: the title (if any) in front of the message."""
-    message = message.strip()
-    title = (title or "").strip()
-    return f"{title}: {message}" if title else message
-
-
 class WebOsPlusToast(WebOsPlusEntity, NotifyEntity):
     """Show a short message in the corner of the screen; playback goes on."""
 
     _attr_translation_key = "on_screen_message"
     _attr_icon = "mdi:message-badge-outline"
+    _attr_supported_features = NotifyEntityFeature.TITLE
 
     def __init__(self, entry: WebOsPlusConfigEntry) -> None:
         """Initialize."""
@@ -42,8 +36,5 @@ class WebOsPlusToast(WebOsPlusEntity, NotifyEntity):
     @override
     @cmd
     async def async_send_message(self, message: str, title: str | None = None) -> None:
-        text = toast_text(message, title)
-        if not text:
-            return
-        result = await self._client.send_message(text)
-        LOGGER.debug("%s: toast %s", self.coordinator.name, result.get("toastId"))
+        toast_id = await self.coordinator.async_show_toast(message, title)
+        LOGGER.debug("%s: toast %s", self.coordinator.name, toast_id)

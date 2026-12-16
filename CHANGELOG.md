@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0 - 2026-12-16
+
+- New `text` entity **Message**: type a message and press Enter to show it on the TV.
+  0.6.0 said the On-screen message dialog had a box to type in; it doesn't (Home
+  Assistant's notify dialog only shows when it was last used), so this is the way to send
+  by hand. The built-in dashboard's "Message on TV" row now uses it.
+- On-screen messages: extra spaces and line breaks are collapsed, text over 250
+  characters is cut with "…", and an empty message is an error. The notify entity now
+  declares title support, so the action form offers a Title field. (Ideas from
+  @int21asm's PR #1.)
+
 ## 0.6.0 - 2026-12-11
 
 - New `notify` entity **On-screen message**: `notify.send_message` shows a small popup

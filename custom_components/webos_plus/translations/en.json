@@ -182,6 +182,11 @@
       "last_boot": {
         "name": "Last boot"
       }
+    },
+    "text": {
+      "message": {
+        "name": "Message"
+      }
     }
   },
   "services": {

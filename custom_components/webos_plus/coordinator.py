@@ -20,7 +20,7 @@ from wakeonlan import send_magic_packet
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_CLIENT_SECRET, CONF_HOST
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.exceptions import ConfigEntryAuthFailed, HomeAssistantError
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .agent import AgentError, TvAgent
@@ -38,6 +38,7 @@ from .const import (
     POLL_OFF,
     STATS_APP_IDS,
     SUBSCRIBED_SETTINGS,
+    TOAST_MAX,
     WEBOSTV_EXCEPTIONS,
     WS_PORT,
 )
@@ -209,6 +210,23 @@ class WebOsPlusCoordinator(DataUpdateCoordinator[None]):
         await async_luna_request(
             self.client, LUNA_SET_SYSTEM_SETTINGS, {"category": category, "settings": {key: value}}
         )
+
+    async def async_show_toast(self, message: str, title: str | None = None) -> str | None:
+        """Show a short message (webOS toast) in the corner of the screen; returns its id."""
+        text = toast_text(message, title)
+        if not text:
+            raise HomeAssistantError("The message is empty")
+        result = await self.client.send_message(text)
+        return result.get("toastId")
+
+
+def toast_text(message: str, title: str | None = None) -> str:
+    """One line of toast text: title in front, whitespace collapsed, at most TOAST_MAX chars."""
+    parts = [part.strip() for part in (title, message) if part and part.strip()]
+    text = " ".join(": ".join(parts).split())
+    if len(text) > TOAST_MAX:
+        text = text[: TOAST_MAX - 1] + "…"
+    return text
 
 
 class WebOsPlusAgentCoordinator(DataUpdateCoordinator[dict[str, Any]]):
