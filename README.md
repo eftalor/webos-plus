@@ -9,6 +9,8 @@ A Home Assistant custom integration for LG webOS TVs, built on the same
 [`aiowebostv`](https://github.com/home-assistant-libs/aiowebostv) library as the
 built-in **LG webOS TV** integration, with a few things the built-in one doesn't do.
 
+<p align="center"><img src="docs/dashboard.png" alt="The built-in dashboard: TV tile with volume, remote control, picture and sound settings, and a message box" width="640"></p>
+
 > Status: early (0.7.0). Tested on one LG 55UP7550 (webOS 6.0, 2021, rooted with webOS Homebrew for the optional root agent) with Home Assistant 2026.11 and 2026.12.
 
 ## What's different
@@ -23,6 +25,10 @@ built-in **LG webOS TV** integration, with a few things the built-in one doesn't
 | More-info popup | play/pause, volume, source | adds **Browse** (apps and inputs with their icons, tap to launch) and **sound mode** |
 | Power state | on/off | sensor: on, screen off, standby, off |
 | Pairing | 10 s to accept on the TV | 60 s |
+| Messages on screen | — | type in a box, or `notify.send_message` from automations |
+| Dashboard | — | **built in**: remote, settings, TV health |
+
+<p align="center"><img src="docs/browse.png" alt="Browse media: the TV's apps with their icons" width="360"><br><sub>Browse media: the TV's apps and inputs, tap to launch</sub></p>
 
 Settings are changed without root (the TV runs a `luna://` call on behalf of an
 invisible notification) and are kept in sync by subscriptions, so changes made
