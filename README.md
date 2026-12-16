@@ -13,10 +13,10 @@ built-in **LG webOS TV** integration, with a few things the built-in one doesn't
 
 > Status: early (0.7.1), tested with Home Assistant 2026.11 and 2026.12.
 
-| TV | webOS | Firmware | Tested |
-| --- | --- | --- | --- |
-| LG UP75 (`55UP7550PVG`), 2021 | 6.0 (core `6.5.3-47`) | `03.53.45` | every release, rooted with webOS Homebrew for the root agent |
-| LG OLED B3 (`OLED77B36LA`), 2023 | 23 (core `10.3.1-3001`) | `33.31.61` | by a contributor, on 0.4.0 plus the picture and language controls of [PR #1](https://github.com/eftalor/webos-plus/pull/1) |
+| TV | webOS | Firmware |
+| --- | --- | --- |
+| LG UP75 (`55UP7550PVG`), 2021 | 6.0 (core `6.5.3-47`) | `03.53.45` |
+| LG OLED B3 (`OLED77B36LA`), 2023 | 23 (core `10.3.1-3001`) | `33.31.61` |
 
 Other LG webOS TVs should work the same way (the library is the one Home Assistant uses
 for every webOS model), but haven't been verified. Reports are welcome in the issues.
