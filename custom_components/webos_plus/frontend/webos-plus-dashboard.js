@@ -116,7 +116,10 @@ function tvView(hass, config, player, entities) {
         }),
         ...tile(find("select", "sound_output"), { name: "Sound output", ...full, ...select }),
         ...tile(find("select", "sound_mode"), { name: "Sound mode", ...full, ...select }),
-        ...tile(find("switch", "screen"), { name: "Screen", ...half }),
+        // Same feature row as Input, so the two half-width tiles are the same height.
+        ...tile(find("switch", "screen"), {
+          name: "Screen", ...half, features: [{ type: "toggle" }], features_position: "bottom",
+        }),
         ...tile(find("select", "input"), { name: "Input", ...half, ...select }),
         // A text box in the card itself: type, press Enter, the message shows on the TV.
         ...((e) => (e ? [{ type: "entities", entities: [{ entity: e, name: "Message on TV" }], ...full }] : []))(
