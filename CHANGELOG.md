@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.3 - 2026-12-20
+
+- Picture mode and Sound mode: three options now show the TV's own value in the UI instead
+  of a label: **filmMaker** (was "Filmmaker"), **aiSoundPlus** (was "AI Sound Pro") and
+  **aiSound** (was "AI Sound"). Home Assistant's checks accept only lowercase translation
+  keys. **States and services are unchanged, so automations keep working.**
+- The manifest now has a category (`media_entertainment.tv_streaming`, the same as the core
+  LG webOS TV integration).
+- CI: HACS and hassfest validation run on every push and pull request, and every day. No
+  check is ignored. This prepares the integration for the HACS default catalog.
+
 ## 0.7.2 - 2026-12-16
 
 - Built-in dashboard: TV health no longer has a Netflix tile (Free memory covers it; the
