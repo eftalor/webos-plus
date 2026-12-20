@@ -82,7 +82,6 @@
       "sound_mode": {
         "name": "Sound mode",
         "state": {
-          "aiSound": "AI Sound",
           "standard": "Standard",
           "movie": "Cinema",
           "news": "Clear voice",
