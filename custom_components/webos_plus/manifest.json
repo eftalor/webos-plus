@@ -1,6 +1,9 @@
 {
   "domain": "webos_plus",
   "name": "LG webOS TV Plus",
+  "categories": [
+    "media_entertainment.tv_streaming"
+  ],
   "codeowners": [
     "@eftalor"
   ],
