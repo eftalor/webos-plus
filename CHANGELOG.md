@@ -10,12 +10,14 @@
 - Fixed: the integration now reconnects to TVs that accept connections only on port 3001.
   Before, it checked only port 3000 and kept showing such a TV as off.
 - Fixed: when the TV has forgotten the pairing key, Home Assistant now asks you to pair
-  again (after three connection attempts in a row that wait for the prompt on the TV).
+  again. With `aiowebostv` 1.x this happens after three connection attempts in a row that
+  wait for the prompt on the TV; 2.x (Home Assistant 2026.12) waits for the prompt itself.
+- Fixed: a failed connection with `aiowebostv` 2.x is handled as "TV not ready" instead of
+  logging "Unexpected error fetching ... data".
 - Fixed: Free up memory closes nothing when the root agent can't tell which app is on
   screen; before, it could close that app. **Root agent users: copy the new `tv/agent.sh`
   to the TV** (`/var/lib/webos-plus/agent`, agent version 3).
-- Manifest: `aiowebostv` is limited to versions below 2, and `asyncssh` is listed as a
-  logger.
+- Manifest: `asyncssh` is listed as a logger.
 
 ## 0.7.3 - 2026-12-20
 

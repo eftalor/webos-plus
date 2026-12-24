@@ -4,7 +4,7 @@ import asyncio
 import logging
 
 import aiohttp
-from aiowebostv import WebOsTvCommandError
+from aiowebostv.exceptions import WebOsTvError
 
 from homeassistant.const import Platform
 
@@ -80,7 +80,7 @@ SOUND_OUTPUTS = [
 WEBOSTV_EXCEPTIONS = (
     ConnectionResetError,
     OSError,
-    WebOsTvCommandError,
+    WebOsTvError,
     aiohttp.ClientConnectorError,
     aiohttp.ClientError,
     aiohttp.ServerDisconnectedError,
