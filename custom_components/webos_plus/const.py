@@ -39,7 +39,9 @@ CONF_BROADCAST = "broadcast_address"
 DEFAULT_BROADCAST = "255.255.255.255"
 
 WS_PORT = 3000
+WSS_PORT = 3001  # aiowebostv falls back to this when the TV refuses 3000
 PAIRING_TIMEOUT = 60  # seconds the user gets to accept the prompt on the TV
+REAUTH_TIMEOUTS = 3  # registration timeouts in a row before asking to pair again
 POLL_OFF = 5  # seconds between reachability checks while the TV is off
 POLL_FAST = 1  # seconds between checks right after a turn-on request
 FAST_WINDOW = 45  # how long to poll fast after a turn-on request

@@ -36,11 +36,13 @@ from .const import (
     LUNA_SET_SYSTEM_SETTINGS,
     POLL_FAST,
     POLL_OFF,
+    REAUTH_TIMEOUTS,
     STATS_APP_IDS,
     SUBSCRIBED_SETTINGS,
     TOAST_MAX,
     WEBOSTV_EXCEPTIONS,
     WS_PORT,
+    WSS_PORT,
 )
 
 type WebOsPlusConfigEntry = ConfigEntry[WebOsPlusCoordinator]
@@ -99,6 +101,7 @@ class WebOsPlusCoordinator(DataUpdateCoordinator[None]):
         # Last picture mode set through HA (the TV won't report it without root)
         self.picture_mode: str | None = None
         self._fast_until = 0.0
+        self._registration_timeouts = 0
         # Set up later when the root agent is enabled
         self.agent: WebOsPlusAgentCoordinator | None = None
         self._was_on = False
@@ -131,7 +134,12 @@ class WebOsPlusCoordinator(DataUpdateCoordinator[None]):
 
         if self.client.is_connected():
             return
-        if not await async_port_open(self.host, WS_PORT):
+        if not any(
+            await asyncio.gather(
+                async_port_open(self.host, WS_PORT), async_port_open(self.host, WSS_PORT)
+            )
+        ):
+            self._registration_timeouts = 0
             return
 
         try:
@@ -140,8 +148,19 @@ class WebOsPlusCoordinator(DataUpdateCoordinator[None]):
             raise ConfigEntryAuthFailed(f"The TV rejected the pairing key: {err}") from err
         except WEBOSTV_EXCEPTIONS as err:
             LOGGER.debug("%s: port open but connect failed: %r", self.host, err)
+            # A TV that forgot the key says hello, then waits for its on-screen prompt.
+            # No hello means it is still booting, which must not trigger a reauth.
+            if not (isinstance(err, TimeoutError) and self.client.tv_info.hello):
+                self._registration_timeouts = 0
+                return
+            self._registration_timeouts += 1
+            if self._registration_timeouts >= REAUTH_TIMEOUTS:
+                raise ConfigEntryAuthFailed(
+                    "The TV keeps waiting for the pairing prompt; pair it again"
+                ) from err
             return
 
+        self._registration_timeouts = 0
         self._update_client_key()
         await self._async_subscribe_settings()
 

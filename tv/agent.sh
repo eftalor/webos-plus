@@ -84,6 +84,8 @@ free_memory() {
   before=$(awk '/^MemAvailable:/{print $2}' /proc/meminfo)
   fg=$(luna luna://com.webos.applicationManager/getForegroundAppInfo '{}' \
        | sed -n 's/.*"appId":"\([^"]*\)".*/\1/p')
+  # without it the filter below cannot protect the app on screen
+  [ -n "$fg" ] || { echo '{"error":"foreground app unknown, nothing closed"}'; return 1; }
   ids=$(luna luna://com.webos.applicationManager/running '{}' \
        | tr '{' '\n' | sed -n 's/.*"id":"\([^"]*\)".*/\1/p')
   closed=""

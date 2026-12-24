@@ -150,7 +150,6 @@ class WebOsPlusMediaPlayer(WebOsPlusEntity, MediaPlayerEntity):
             {
                 "sound_output": tv.sound_output,
                 "picture_mode": coord.picture_mode,
-                "sound_mode": coord.settings.get("soundMode"),
             }
         )
 
