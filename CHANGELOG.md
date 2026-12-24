@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.7.4 - 2026-12-24
+
+- **Changed: the media player's `sound_mode` attribute now shows the label from its sound
+  mode list** (for example "Cinema") instead of the TV's raw value ("movie"). **Automations
+  and templates that compare `sound_mode` to "movie" must now use "Cinema"**; the same goes
+  for the other modes ("news" is now "Clear voice", "standard" is "Standard"). The Sound
+  mode `select` entity keeps the raw values.
+- Fixed: the integration now reconnects to TVs that accept connections only on port 3001.
+  Before, it checked only port 3000 and kept showing such a TV as off.
+- Fixed: when the TV has forgotten the pairing key, Home Assistant now asks you to pair
+  again (after three connection attempts in a row that wait for the prompt on the TV).
+- Fixed: Free up memory closes nothing when the root agent can't tell which app is on
+  screen; before, it could close that app. **Root agent users: copy the new `tv/agent.sh`
+  to the TV** (`/var/lib/webos-plus/agent`, agent version 3).
+- Manifest: `aiowebostv` is limited to versions below 2, and `asyncssh` is listed as a
+  logger.
+
 ## 0.7.3 - 2026-12-20
 
 - Picture mode and Sound mode: three options now show the TV's own value in the UI instead

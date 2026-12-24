@@ -12,7 +12,7 @@
 # stats: memory, CPU, load, uptime, network byte counters, storage, picture mode, top processes.
 # Output is one JSON object per call. Plain BusyBox sh + awk, no other tools.
 
-VERSION=2
+VERSION=3
 PATH=/bin:/sbin:/usr/bin:/usr/sbin
 
 # luna-send exits without output when its stdin is closed (as it is over SSH

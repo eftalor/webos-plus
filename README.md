@@ -30,7 +30,7 @@
 [Reference](#reference) · [Troubleshooting](#troubleshooting) · [Roadmap](#roadmap) ·
 [Credits](#credits)
 
-> Status: early (0.7.3), tested with Home Assistant 2026.11 and 2026.12.
+> Status: early (0.7.4), tested with Home Assistant 2026.11 and 2026.12.
 
 | TV | webOS | Firmware |
 | --- | --- | --- |
